@@ -271,7 +271,7 @@ function revealHTML(th, res, step, who){
   }).join("");
   let fin="";
   if(done){
-    fin=`<div class="card perfect" id="rfocus">${res.perfect.length?res.perfect.map(g=>`<div class="pf-row"><div class="pf-t">🎉 ぴったり同じ！</div>
+    fin=`<div class="card perfect" id="rfocus">${res.perfect.length?res.perfect.map(g=>`<div class="pf-row">${ART.perfect?`<img class="pf-img" src="${esc(ART.perfect)}" alt="">`:""}<div class="pf-t">🎉 ぴったり同じ！</div>
       <div class="pf-w">${g.map(k=>{ const w=who(k); return `<span>${avaHTML(w.p,"mid")}<b>${esc(w.name)}</b></span>`; }).join("")}</div>
       <div class="muted">${PERFECT_BONUS}点ボーナス！</div></div>`).join(""):`<div class="pf-t none">ぴったり同じ並びの人は…<br>いませんでした</div>`}</div>
     ${allOrdersHTML(th,res,who)}`;

@@ -305,3 +305,4 @@ table.sc tr.lead td{color:var(--sea-dark)}
 .alb-c{font-size:13px;background:#e3f5f2;border-radius:8px;padding:4px 8px;margin-bottom:6px;font-weight:700;line-height:1.6}
 .alb-c small{font-weight:900;color:var(--sea-dark);margin-right:6px}
 .aw .ava+.ava{margin-left:-14px}
+.pf-img{display:block;width:120px;height:120px;object-fit:contain;margin:0 auto 4px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}

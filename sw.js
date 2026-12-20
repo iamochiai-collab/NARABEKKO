@@ -1,10 +1,10 @@
 // ===== オフライン用（電波がなくても「1台を回して遊ぶ」が使えるように）=====
 // ネットがあるときは毎回あたらしいファイルを取りにいき、取れないときだけ保存しておいたものを使います。
-const CACHE = "narabekko-v2";
+const CACHE = "narabekko-v3";
 // まだ無い絵（あとから入れる予定のもの）も書いてあります。無いものは飛ばします。
 const FILES = [
   "./", "index.html", "style.css", "app.js", "art.js", "themes.js", "themes_deep.js", "firebase-config.js", "manifest.json",
-  "img/logo.png", "img/hero.png", "img/online.png", "img/pass.png", 
+  "img/logo.png", "img/hero.png", "img/online.png", "img/pass.png", "img/perfect.png", 
   "img/favicon.png", "img/icon-192.png", "img/icon-512.png", "img/apple-touch-icon.png",
   "img/av/av-01.png",
   "img/av/av-02.png",
