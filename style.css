@@ -251,7 +251,8 @@ table.sc tr.lead td{color:var(--sea-dark)}
 .chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:900;font-size:15px}
 /* 並べる */
 .slots{display:flex;flex-direction:column;gap:6px}
-.slot{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--sea);border-radius:14px;padding:6px 8px;min-height:52px;animation:pop .25s ease}
+.slot{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--sea);border-radius:14px;padding:6px 8px;min-height:52px}
+.slot.new{animation:pop .25s ease}
 .slot.empty{border:3px dashed #d9caa6;background:#f6f1e3;animation:none}
 .slot.empty.next{border-color:var(--gold);background:#fff8e1}
 .slot .rk{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--sea);color:#fff;font-family:"Dela Gothic One",sans-serif;font-size:17px;flex:none}

@@ -179,14 +179,14 @@ const cleanTheme = t => ({t:t.t,q:t.q||"",items:toArr(t.items).slice(),custom:!!
 
 // ---- 自分の順番に並べる ----
 // arr：並べたもの（items の番号）を1位から順に
-function arrangeInner(th, arr){
+function arrangeInner(th, arr, fresh){
   const items=toArr(th.items), n=items.length;
   const pool=items.map((_,i)=>i).filter(i=>!arr.includes(i));
   const full=arr.length===n;
   const slots=Array.from({length:n},(_,k)=>{
     const i=arr[k];
     if(i==null) return `<div class="slot empty ${k===arr.length?"next":""}"><span class="rk">${k+1}</span><span class="sl-t">${k===arr.length?"↓ 下からえらんでね":""}</span></div>`;
-    return `<div class="slot"><span class="rk">${k+1}</span><span class="sl-t">${esc(items[i])}</span>
+    return `<div class="slot ${k===fresh?"new":""}"><span class="rk">${k+1}</span><span class="sl-t">${esc(items[i])}</span>
       <span class="sl-btns"><button class="mv" data-up="${k}" ${k===0?"disabled":""} aria-label="上へ">▲</button><button class="mv" data-dn="${k}" ${k===arr.length-1?"disabled":""} aria-label="下へ">▼</button><button class="mv out" data-out="${k}" aria-label="もどす">×</button></span></div>`;
   }).join("");
   return `<div class="card">
@@ -199,15 +199,16 @@ function arrangeInner(th, arr){
   <div class="sticky-btn"><button class="btn" id="aok" ${full?"":"disabled"}>${full?"この順番で決定！":`あと${n-arr.length}つ 並べてね`}</button></div>`;
 }
 function mountArrange(box, th, arr, onChange, onSubmit){
-  const draw=()=>{ box.innerHTML=arrangeInner(th,arr); };
+  let fresh=-1;
+  const draw=()=>{ box.innerHTML=arrangeInner(th,arr,fresh); };
   draw();
   box.onclick=e=>{
     const b=e.target.closest("button"); if(!b||b.disabled) return;
     const d=b.dataset;
-    if(d.add!=null){ arr.push(+d.add); }
-    else if(d.up!=null){ const k=+d.up; [arr[k-1],arr[k]]=[arr[k],arr[k-1]]; }
-    else if(d.dn!=null){ const k=+d.dn; [arr[k+1],arr[k]]=[arr[k],arr[k+1]]; }
-    else if(d.out!=null){ arr.splice(+d.out,1); }
+    if(d.add!=null){ arr.push(+d.add); fresh=arr.length-1; }
+    else if(d.up!=null){ const k=+d.up; [arr[k-1],arr[k]]=[arr[k],arr[k-1]]; fresh=k-1; }
+    else if(d.dn!=null){ const k=+d.dn; [arr[k+1],arr[k]]=[arr[k],arr[k+1]]; fresh=k+1; }
+    else if(d.out!=null){ arr.splice(+d.out,1); fresh=-1; }
     else if(b.id==="aok"){ if(arr.length===toArr(th.items).length) onSubmit(arr.slice()); return; }
     else return;
     onChange(arr); draw();
